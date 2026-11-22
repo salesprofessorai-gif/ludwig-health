@@ -10,7 +10,7 @@ Reference production: `who-shows-up` (Nov 2026). Use this for every vertical tal
 ## Canvas & speaker
 - Speaker recorded/generated on **pure black**. Black is replaced by the brand backdrop with `mix-blend-mode: lighten`
   over a radial gradient: centre `#13234a` → Strategic Navy `#0A1628` → Deep Ink `#060D1A`. No keying.
-- Speaker scaled from bottom-centre so the **head top lands at y ≈ 665** (face reads on a phone, hands stay in frame): . First HeyGen export → 115%; Canva-sized looks → 100%.
+- Speaker scaled from bottom-centre so the **head top lands at y ≈ 665** (face reads on a phone, hands stay in frame) via speakerScaleFor(headTop) in src/Layout.tsx. First HeyGen export → 115%; Canva-sized looks → 100%.
 - Backdrop stays dark: a brighter glow shines through dark clothing in lighten-blend.
 - The **top zone (y 205–645)** is reserved for graphics; cards render at 88% inside it (`ZONE` in `src/Scenes.tsx`). Never let a card touch the head.
 - Punch-in zooms (1.07–1.16×, origin at the face) on the hook question, the turning point and the final question. Max 4 per video.
