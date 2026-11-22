@@ -30,9 +30,11 @@ const Label: React.FC<{children: React.ReactNode; color?: string}> = ({children,
   </div>
 );
 
+// Graphics zone above the speaker's head (speaker at 115%: head top ≈ y 665).
+export const ZONE = {top: 205, height: 440, scale: 0.88};
 const TopZone: React.FC<{children: React.ReactNode; style?: React.CSSProperties}> = ({children, style}) => (
-  <AbsoluteFill style={{top: 170, height: 620, left: 70, right: 70, width: 'auto', alignItems: 'center', justifyContent: 'center', ...style}}>
-    {children}
+  <AbsoluteFill style={{top: ZONE.top, height: ZONE.height, left: 70, right: 70, width: 'auto', alignItems: 'center', justifyContent: 'center', ...style}}>
+    <div style={{transform: `scale(${ZONE.scale})`}}>{children}</div>
   </AbsoluteFill>
 );
 
@@ -248,7 +250,7 @@ export const CustomerView: React.FC = () => {
   return (
     <AbsoluteFill style={{opacity}}>
       {/* viewfinder around the speaker */}
-      <div style={{position: 'absolute', top: 770 + (1 - corners) * 30, bottom: inset, left: inset + 60, right: inset + 60}}>
+      <div style={{position: 'absolute', top: 640 + (1 - corners) * 30, bottom: inset, left: inset + 60, right: inset + 60}}>
         <div style={cornerStyle({top: 0, left: 0}, {borderTop: bw, borderLeft: bw})} />
         <div style={cornerStyle({top: 0, right: 0}, {borderTop: bw, borderRight: bw})} />
         <div style={cornerStyle({bottom: 0, left: 0}, {borderBottom: bw, borderLeft: bw})} />

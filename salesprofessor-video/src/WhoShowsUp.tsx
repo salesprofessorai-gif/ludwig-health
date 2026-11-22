@@ -77,7 +77,7 @@ const CaptionShade: React.FC = () => (
   <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(6,13,26,0) 62%, rgba(6,13,26,0.75) 100%)'}} />
 );
 
-export const WhoShowsUp: React.FC<{speakerScale?: number}> = ({speakerScale = 1}) => {
+export const WhoShowsUp: React.FC<{speakerScale?: number}> = ({speakerScale = 1.15}) => {
   const [handle] = useState(() => delayRender('fonts'));
   useEffect(() => {
     Promise.all(['400', '600', '700', '800'].map((w) => document.fonts.load(`${w} 80px "DM Sans"`)))

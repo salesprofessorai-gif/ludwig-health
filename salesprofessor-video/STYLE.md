@@ -10,7 +10,8 @@ Reference production: `who-shows-up` (Nov 2026). Use this for every vertical tal
 ## Canvas & speaker
 - Speaker recorded/generated on **pure black**. Black is replaced by the brand backdrop with `mix-blend-mode: lighten`
   over a radial gradient: centre `#13234a` → Strategic Navy `#0A1628` → Deep Ink `#060D1A`. No keying.
-- Speaker stays full-body/half-body in the lower ~55% of the frame; the **top zone (y 170–790)** is reserved for graphics.
+- Speaker scaled to **115%** (origin bottom-centre) so the face reads on a phone; head top ≈ y 665, hands stay in frame.
+- The **top zone (y 205–645)** is reserved for graphics; cards render at 88% inside it (`ZONE` in `src/Scenes.tsx`). Never let a card touch the head.
 - Punch-in zooms (1.07–1.16×, origin at the face) on the hook question, the turning point and the final question. Max 4 per video.
 
 ## Brand elements
