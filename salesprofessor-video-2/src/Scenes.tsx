@@ -5,9 +5,9 @@ import {wordStart} from './script';
 import {Logo} from './Logo';
 
 // ---------- helpers ----------
-const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
+export const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 
-const useEnterExit = (fade = 7) => {
+export const useEnterExit = (fade = 7) => {
   const frame = useCurrentFrame();
   const {durationInFrames, fps} = useVideoConfig();
   const enter = spring({frame, fps, config: {damping: 16, stiffness: 180}});
@@ -15,7 +15,7 @@ const useEnterExit = (fade = 7) => {
   return {frame, fps, enter, exit, opacity: Math.min(enter * 1.4, 1) * exit};
 };
 
-const Label: React.FC<{children: React.ReactNode; color?: string}> = ({children, color = C.mist}) => (
+export const Label: React.FC<{children: React.ReactNode; color?: string}> = ({children, color = C.mist}) => (
   <div
     style={{
       fontFamily: FONT,
@@ -32,19 +32,19 @@ const Label: React.FC<{children: React.ReactNode; color?: string}> = ({children,
 
 // Graphics zone above the speaker's head (speaker at 115%: head top ≈ y 665).
 export const ZONE = {top: 205, height: 440, scale: 0.88};
-const TopZone: React.FC<{children: React.ReactNode; style?: React.CSSProperties}> = ({children, style}) => (
+export const TopZone: React.FC<{children: React.ReactNode; style?: React.CSSProperties}> = ({children, style}) => (
   <AbsoluteFill style={{top: ZONE.top, height: ZONE.height, left: 70, right: 70, width: 'auto', alignItems: 'center', justifyContent: 'center', ...style}}>
     <div style={{transform: `scale(${ZONE.scale})`}}>{children}</div>
   </AbsoluteFill>
 );
 
-const card: React.CSSProperties = {
+export const card: React.CSSProperties = {
   background: 'rgba(232,236,245,0.07)',
   border: `2px solid rgba(232,236,245,0.22)`,
   borderRadius: RADIUS,
 };
 
-const Check: React.FC<{p: number; size?: number}> = ({p, size = 64}) => (
+export const Check: React.FC<{p: number; size?: number}> = ({p, size = 64}) => (
   <svg width={size} height={size} viewBox="0 0 64 64">
     <circle cx="32" cy="32" r="30" fill={C.blue} opacity={Math.min(p * 2, 1)} />
     <path

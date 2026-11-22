@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "studio": "remotion studio",
-    "render": "remotion render WhoShowsUp out/who-shows-up.mp4"
+    "render": "remotion render CustomerZero out/customer-zero.mp4"
   },
   "dependencies": {
     "@fontsource/dm-sans": "^5.1.0",
