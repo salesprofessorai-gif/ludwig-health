@@ -15,4 +15,4 @@ motion-graphic B-roll and an end card, in SalesProfessor.ai brand colours and DM
 - `src/WhoShowsUp.tsx` – scene timing, speaker zoom keyframes, wordmark
 - `src/brand.ts` – brand tokens (Brand Guide v2.0 palette only)
 
-The wordmark is a text placeholder; swap in the official logo file when available.
+Logo: `public/logo.png` (official SalesProfessor.ai logo, transparent PNG).

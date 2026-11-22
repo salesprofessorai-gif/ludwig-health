@@ -10,8 +10,9 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from 'remotion';
-import {C, FONT, FPS} from './brand';
+import {C, FPS} from './brand';
 import {Captions} from './Captions';
+import {Logo} from './Logo';
 import {
   Checklist,
   Contract,
@@ -68,11 +69,7 @@ const Speaker: React.FC = () => {
   );
 };
 
-const Wordmark: React.FC = () => (
-  <div style={{position: 'absolute', top: 70, left: 70, fontFamily: FONT, fontWeight: 800, fontSize: 34, color: C.offwhite, letterSpacing: -0.5}}>
-    SalesProfessor.<span style={{color: C.gold}}>ai</span>
-  </div>
-);
+const Wordmark: React.FC = () => <Logo size={150} style={{position: 'absolute', top: 40, left: 50}} />;
 
 const CaptionShade: React.FC = () => (
   <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(6,13,26,0) 62%, rgba(6,13,26,0.75) 100%)'}} />

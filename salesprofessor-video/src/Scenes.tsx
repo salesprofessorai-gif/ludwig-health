@@ -2,6 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Easing, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import {C, FONT, RADIUS} from './brand';
 import {wordStart} from './script';
+import {Logo} from './Logo';
 
 // ---------- helpers ----------
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -506,8 +507,8 @@ export const EndCard: React.FC = () => {
         padding: '0 90px',
       }}
     >
-      <div style={{fontFamily: FONT, fontWeight: 800, fontSize: 64, color: C.offwhite, letterSpacing: -1, opacity: s(0)}}>
-        SalesProfessor.<span style={{color: C.gold}}>ai</span>
+      <div style={{opacity: s(0), transform: `scale(${0.85 + s(0) * 0.15})`, transformOrigin: 'left center'}}>
+        <Logo size={300} />
       </div>
       <div style={{height: 4, width: 120 * s(4), background: C.blue, marginTop: 34, borderRadius: 2, boxShadow: `0 0 0 1px ${C.mist}33`}} />
       <div style={{marginTop: 60, fontFamily: FONT, fontWeight: 800, fontSize: 82, lineHeight: 1.08, letterSpacing: -2, color: C.offwhite}}>
