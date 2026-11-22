@@ -49,7 +49,7 @@ const ZOOM: [number, number][] = [
   [17.7, 1],
 ];
 
-const Speaker: React.FC = () => {
+const Speaker: React.FC<{base: number}> = ({base}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
@@ -62,8 +62,10 @@ const Speaker: React.FC = () => {
   return (
     <AbsoluteFill style={{background: `radial-gradient(ellipse at 50% 55%, #13234a 0%, ${C.navy} 45%, ${C.ink} 100%)`}}>
       {/* Black studio background + 'lighten' lets the brand navy show through */}
-      <AbsoluteFill style={{transform: `scale(${scale})`, transformOrigin: '50% 48%', mixBlendMode: 'lighten'}}>
-        <OffthreadVideo src={staticFile('speaker.mp4')} style={{width: '100%', height: '100%'}} />
+      <AbsoluteFill style={{transform: `scale(${base})`, transformOrigin: '50% 100%', mixBlendMode: 'lighten'}}>
+        <AbsoluteFill style={{transform: `scale(${scale})`, transformOrigin: '50% 48%'}}>
+          <OffthreadVideo src={staticFile('speaker.mp4')} style={{width: '100%', height: '100%'}} />
+        </AbsoluteFill>
       </AbsoluteFill>
     </AbsoluteFill>
   );
@@ -75,7 +77,7 @@ const CaptionShade: React.FC = () => (
   <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(6,13,26,0) 62%, rgba(6,13,26,0.75) 100%)'}} />
 );
 
-export const WhoShowsUp: React.FC = () => {
+export const WhoShowsUp: React.FC<{speakerScale?: number}> = ({speakerScale = 1}) => {
   const [handle] = useState(() => delayRender('fonts'));
   useEffect(() => {
     Promise.all(['400', '600', '700', '800'].map((w) => document.fonts.load(`${w} 80px "DM Sans"`)))
@@ -89,7 +91,7 @@ export const WhoShowsUp: React.FC = () => {
   return (
     <AbsoluteFill style={{background: C.ink}}>
       <Sequence durationInFrames={f(SPEAKER_END) + 2}>
-        <Speaker />
+        <Speaker base={speakerScale} />
         <CaptionShade />
       </Sequence>
 
