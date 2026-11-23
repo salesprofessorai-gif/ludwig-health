@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Easing, interpolate, spring, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Easing, Img, interpolate, spring, staticFile, useCurrentFrame} from 'remotion';
 import {C, FONT, RADIUS} from './brand';
 import {Logo} from './Logo';
 import {card, Check, clamp, Label, TopZone, useEnterExit} from './Scenes';
@@ -99,20 +99,35 @@ export const Ambassador: React.FC = () => {
       <svg width="1080" height="900" style={{position: 'absolute', top: 120, left: 0}}>
         {Array.from({length: 12}).map((_, i) => {
           const a = (i / 12) * Math.PI * 2 + (spin * Math.PI) / 180;
-          const r = 150 + burst * 190;
+          const r = 170 + burst * 300;
           return <circle key={i} cx={540 + Math.cos(a) * r} cy={420 + Math.sin(a) * r} r={10} fill={C.mist} opacity={0.25 + 0.55 * burst} />;
         })}
       </svg>
       <div style={{opacity: s(0), transform: `scale(${0.6 + 0.4 * s(0)})`}}>
-        <Logo size={260} />
+        <Logo size={200} />
       </div>
-      <div style={{marginTop: 40, opacity: s(10), transform: `translateY(${(1 - s(10)) * 40}px)`}}>
+      <div style={{marginTop: 30, opacity: s(8), transform: `translateY(${(1 - s(8)) * 40}px)`}}>
         <div style={{display: 'inline-block', background: C.gold, color: C.ink, fontFamily: FONT, fontWeight: 800, fontSize: 40, letterSpacing: 6, padding: '14px 30px', borderRadius: RADIUS}}>
           EUROPEAN AMBASSADOR
         </div>
       </div>
-      <div style={{marginTop: 34, fontFamily: FONT, fontWeight: 600, fontSize: 40, color: C.mist, opacity: s(18)}}>for</div>
-      <div style={{marginTop: 6, fontFamily: FONT, fontWeight: 800, fontSize: 104, letterSpacing: -3, color: C.offwhite, opacity: s(22), transform: `scale(${0.8 + 0.2 * s(22)})`}}>
+      <div style={{marginTop: 22, fontFamily: FONT, fontWeight: 600, fontSize: 38, color: C.mist, opacity: s(14)}}>for</div>
+      {/* Partner logo (supplied by Edwin), shown unaltered; the rounded mask hides a few stray corner pixels */}
+      <div
+        style={{
+          marginTop: 22,
+          width: 330,
+          height: 330,
+          borderRadius: 28,
+          overflow: 'hidden',
+          boxShadow: `0 0 0 3px rgba(232,236,245,0.25), 0 24px 60px rgba(6,13,26,0.6)`,
+          opacity: s(18),
+          transform: `scale(${0.5 + 0.5 * s(18)}) rotate(${(1 - s(18)) * -8}deg)`,
+        }}
+      >
+        <Img src={staticFile('crickets-logo.jpg')} style={{width: 346, height: 346, margin: -8}} />
+      </div>
+      <div style={{marginTop: 26, fontFamily: FONT, fontWeight: 800, fontSize: 84, letterSpacing: -2, color: C.offwhite, opacity: s(26), transform: `translateY(${(1 - s(26)) * 24}px)`}}>
         Crickets Continuum
       </div>
     </AbsoluteFill>
