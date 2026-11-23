@@ -111,16 +111,16 @@ export const FivePercent: React.FC<{elseAt: number}> = ({elseAt}) => {
 };
 
 // ---------- 3. Tool-first chat: typing effect ----------
-export const ToolFirstChat: React.FC<{replyAt: number}> = ({replyAt}) => {
+export const ToolFirstChat: React.FC<{replyAt: number; typeAt?: number}> = ({replyAt, typeAt = 6}) => {
   const {frame, fps, opacity} = useEnterExit();
   const q = 'Can we get Copilot?';
-  const typed = Math.floor(interpolate(frame, [6, 6 + q.length * 1.6], [0, q.length], clamp));
+  const typed = Math.floor(interpolate(frame, [typeAt, typeAt + q.length * 1.6], [0, q.length], clamp));
   const cursor = Math.floor(frame / 8) % 2 === 0;
   const r = spring({frame: frame - replyAt, fps, config: {damping: 14}});
   return (
     <TopZone style={{opacity}}>
       <div style={{width: 860}}>
-        <Label>Most MSPs: tool first</Label>
+        <Label>The first conversation: tool first</Label>
         <div style={{marginTop: 22, display: 'flex', flexDirection: 'column', gap: 18}}>
           <div style={{alignSelf: 'flex-start', ...card, background: 'rgba(232,236,245,0.12)', borderRadius: 28, padding: '22px 32px'}}>
             <div style={{fontFamily: FONT, fontWeight: 600, fontSize: 26, color: C.mist}}>Customer</div>

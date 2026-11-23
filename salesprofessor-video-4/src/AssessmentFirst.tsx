@@ -15,10 +15,10 @@ const HEAD_TOP = 680; // measured in the raw HeyGen export (720p, normalised to 
 
 const ZOOM: ZoomKeys = [
   [0, 1],
-  [5.7, 1],
-  [5.85, 1.1],
-  [7.7, 1.1],
-  [7.95, 1],
+  [4.75, 1],
+  [4.9, 1.1],
+  [6.3, 1.1],
+  [6.55, 1],
   [24.1, 1],
   [24.25, 1.1],
   [24.9, 1.1],
@@ -30,11 +30,11 @@ const ZOOM: ZoomKeys = [
 ];
 
 const SCN = {
-  hook: [0, 7.8],
-  five: [7.85, 13.15],
-  chat: [13.2, 18.0],
-  scan: [18.05, 21.95],
-  questions: [22.0, 27.4],
+  hook: [0, 6.45],
+  five: [6.5, 11.1],
+  chat: [11.15, 17.95],
+  scan: [18.0, 21.65],
+  questions: [21.7, 27.4],
   outcomes: [27.45, 38.8],
   firstSecond: [38.85, 45.35],
   end: [45.4, TOTAL_SECONDS],
@@ -62,26 +62,26 @@ export const AssessmentFirst: React.FC = () => {
         <FivePercent elseAt={rel(SCN.five[0], sentenceStart(4))} />
       </Win>
       <Win w={SCN.chat}>
-        <ToolFirstChat replyAt={rel(SCN.chat[0], wordStart(5, 'you'))} />
+        <ToolFirstChat typeAt={rel(SCN.chat[0], wordStart(6, 'customer'))} replyAt={rel(SCN.chat[0], wordStart(6, 'you'))} />
       </Win>
       <Win w={SCN.scan}>
-        <WorkflowScan stuckAt={rel(SCN.scan[0], wordStart(7, 'stuck'))} />
+        <WorkflowScan stuckAt={rel(SCN.scan[0], wordStart(8, 'stuck'))} />
       </Win>
       <Win w={SCN.questions}>
-        <FourQuestions at={[0, rel(SCN.questions[0], sentenceStart(8)), rel(SCN.questions[0], sentenceStart(9)), rel(SCN.questions[0], sentenceStart(10))]} />
+        <FourQuestions at={[0, rel(SCN.questions[0], sentenceStart(9)), rel(SCN.questions[0], sentenceStart(10)), rel(SCN.questions[0], sentenceStart(11))]} />
       </Win>
       <Win w={SCN.outcomes}>
         <OutcomeList
           ticks={[
-            rel(SCN.outcomes[0], wordStart(11, 'outcome')),
-            rel(SCN.outcomes[0], sentenceStart(12)),
+            rel(SCN.outcomes[0], wordStart(12, 'businessoutcome')),
             rel(SCN.outcomes[0], sentenceStart(13)),
-            rel(SCN.outcomes[0], wordStart(14, 'honest')),
+            rel(SCN.outcomes[0], sentenceStart(14)),
+            rel(SCN.outcomes[0], wordStart(15, 'honest')),
           ]}
         />
       </Win>
       <Win w={SCN.firstSecond}>
-        <FirstSecond secondAt={rel(SCN.firstSecond[0], wordStart(15, 'implementation'))} sideAt={rel(SCN.firstSecond[0], wordStart(16, 'right'))} />
+        <FirstSecond secondAt={rel(SCN.firstSecond[0], wordStart(16, 'implementation'))} sideAt={rel(SCN.firstSecond[0], wordStart(17, 'right'))} />
       </Win>
 
       <Sequence durationInFrames={f(SCN.end[0])}>
