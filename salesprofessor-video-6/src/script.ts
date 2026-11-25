@@ -14,19 +14,13 @@ export type Sentence = {
 };
 
 export const SENTENCES: Sentence[] = [
-  {start: 0.14, end: 2.16, text: "When a customer's printer stops, they call you.", style: 'highlight', emphasis: ["printer", "call you."]},
-  {start: 2.55, end: 5.17, text: "When their cleaning robot stops, who gets that call?", style: 'signal'},
-  {start: 5.53, end: 9.77, text: "SalesProfessor.ai is now the European ambassador for Crickets Continuum.", style: 'highlight', emphasis: ["european ambassador"]},
-  {start: 10.12, end: 13.5, text: "For Europe's print and MPS dealers, the timing matters.", style: 'highlight', emphasis: ["timing matters."]},
-  {start: 13.84, end: 15.66, text: "Office print is a mature market.", style: 'punch'},
-  {start: 15.9, end: 21.47, text: "Global shipments of professional service robots grew 24% in 2025 alone.", style: 'highlight', emphasis: ["24%"], anchors: {"grew": 18.99, "in": 19.73}},
-  {start: 22.02, end: 26.15, text: "We see an opportunity for dealers to grow for years, potentially decades.", style: 'highlight', emphasis: ["years,", "decades."], anchors: {"potentially": 25.07}},
-  {start: 26.47, end: 29.92, text: "You already manage fleets, dispatch engineers and sell uptime.", style: 'highlight', emphasis: ["fleets,", "engineers", "uptime."]},
-  {start: 30.37, end: 33.26, text: "With the right training, you can bring those skills to robotics.", style: 'highlight', emphasis: ["robotics."]},
-  {start: 33.88, end: 37.96, text: "Bundle the robot, monitoring and maintenance into one monthly contract.", style: 'highlight', emphasis: ["one monthly contract."], anchors: {"monitoring": 35.02}},
-  {start: 38.44, end: 40.29, text: "Your customer gets a predictable cost.", style: 'punch'},
-  {start: 40.71, end: 43.27, text: "You build recurring revenue in accounts you already serve.", style: 'highlight', emphasis: ["recurring revenue"]},
-  {start: 44.27, end: 49.55, text: "Comment \"Robot\" and we'll send you a free assessment to see how ready your dealership is for managed robotics.", style: 'highlight', emphasis: ["\"robot\"", "free assessment"]},
+  {start: 0.09, end: 7.92, text: "In the USA, robots already refill paper, collect print jobs from the production printer and set them out ready for shipment.", style: 'highlight', emphasis: ["refill", "paper,", "collect", "ready for shipment."], anchors: {"collect": 2.65, "ready": 6.6}},
+  {start: 8.08, end: 14.96, text: "Konica Minolta has launched 15 intelligent features for its AccurioPress presses, and is working with Horizon on robotic transport from press to finishing.", style: 'highlight', emphasis: ["15", "intelligent", "robotic", "transport"], anchors: {"15": 9.62, "working": 11.45, "from": 13.31}},
+  {start: 15.47, end: 20.84, text: "In my view, if AI and robotics reduce the workload caused by staff shortages, that is a good initiative.", style: 'highlight', emphasis: ["staff", "shortages,", "good", "initiative."], anchors: {"if": 16.2, "that": 19.87}},
+  {start: 21.29, end: 25.66, text: "As Olaf Lorenz of Konica Minolta put it: customers do not buy AI.", style: 'hidden', anchors: {"customers": 23.99}},
+  {start: 25.95, end: 28.65, text: "They buy uptime, consistency and productivity.", style: 'highlight', emphasis: ["uptime,", "consistency", "productivity."], anchors: {"consistency": 27.01, "productivity": 28.0}},
+  {start: 29.12, end: 34.04, text: "AI and robotics together add value in automating processes, digital and physical.", style: 'highlight', emphasis: ["digital", "physical."], anchors: {"digital": 33.06, "physical": 33.8}},
+  {start: 34.38, end: 36.7, text: "Comment ROBOT and I will send you the link.", style: 'highlight', emphasis: ["robot"]},
 ];
 
 export type Word = {
