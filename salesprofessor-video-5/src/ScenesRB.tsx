@@ -167,7 +167,8 @@ export const MarketLines: React.FC<{robotsAt: number; grewAt: number}> = ({robot
   const n = Math.round(interpolate(frame, [grewAt, grewAt + 30], [0, 24], clamp));
   const badge = spring({frame: frame - grewAt, fps, config: {damping: 8, stiffness: 200}});
   // illustrative shapes only: a plateau and a rising curve
-  const printPath = `M0 ${H * 0.45} C ${W * 0.3} ${H * 0.3}, ${W * 0.55} ${H * 0.32}, ${W} ${H * 0.34}`;
+  // print: peaks, then declines (volumes and revenues down)
+  const printPath = `M0 ${H * 0.4} C ${W * 0.25} ${H * 0.22}, ${W * 0.45} ${H * 0.3}, ${W} ${H * 0.78}`;
   const robotPath = `M0 ${H * 0.95} C ${W * 0.45} ${H * 0.9}, ${W * 0.7} ${H * 0.6}, ${W} ${H * 0.05}`;
   return (
     <TopZone style={{opacity}}>
@@ -175,7 +176,7 @@ export const MarketLines: React.FC<{robotsAt: number; grewAt: number}> = ({robot
         <div style={{display: 'flex', gap: 34, marginBottom: 14}}>
           <div style={{display: 'flex', alignItems: 'center', gap: 12}}>
             <div style={{width: 30, height: 6, background: C.mist, borderRadius: 3}} />
-            <div style={{fontFamily: FONT, fontWeight: 700, fontSize: 32, color: C.mist}}>Office print: mature</div>
+            <div style={{fontFamily: FONT, fontWeight: 700, fontSize: 32, color: C.mist}}>Office print: declining</div>
           </div>
           <div style={{display: 'flex', alignItems: 'center', gap: 12, opacity: robotP > 0 ? 1 : 0.3}}>
             <div style={{width: 30, height: 6, background: C.offwhite, borderRadius: 3}} />
@@ -183,6 +184,9 @@ export const MarketLines: React.FC<{robotsAt: number; grewAt: number}> = ({robot
           </div>
         </div>
         <div style={{position: 'relative'}}>
+          <div style={{position: 'absolute', left: W * 0.72, top: H * 0.62, fontFamily: FONT, fontWeight: 800, fontSize: 40, color: C.mist, opacity: interpolate(printP, [0.85, 1], [0, 1], clamp)}}>
+            ↓ volumes &amp; revenues
+          </div>
           <svg width={W} height={H} style={{overflow: 'visible'}}>
             <path d={printPath} fill="none" stroke={C.mist} strokeOpacity="0.7" strokeWidth="8" strokeLinecap="round" pathLength={1} strokeDasharray="1" strokeDashoffset={1 - printP} />
             <path d={robotPath} fill="none" stroke={C.offwhite} strokeWidth="10" strokeLinecap="round" pathLength={1} strokeDasharray="1" strokeDashoffset={1 - robotP} />
