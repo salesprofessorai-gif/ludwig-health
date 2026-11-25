@@ -14,19 +14,19 @@ export type Sentence = {
 };
 
 export const SENTENCES: Sentence[] = [
-  {start: 0.14, end: 2.16, text: "When a customer's printer stops, they call you.", style: 'highlight', emphasis: ["printer", "call you."]},
-  {start: 2.55, end: 5.17, text: "When their cleaning robot stops, who gets that call?", style: 'signal'},
-  {start: 5.53, end: 9.77, text: "SalesProfessor.ai is now the European ambassador for Crickets Continuum.", style: 'highlight', emphasis: ["european ambassador"]},
-  {start: 10.12, end: 13.5, text: "For Europe's print and MPS dealers, the timing matters.", style: 'highlight', emphasis: ["timing matters."]},
-  {start: 13.84, end: 15.66, text: "Office print is a mature market.", style: 'punch'},
-  {start: 15.9, end: 21.47, text: "Global shipments of professional service robots grew 24% in 2025 alone.", style: 'highlight', emphasis: ["24%"], anchors: {"grew": 18.99, "in": 19.73}},
-  {start: 22.02, end: 26.15, text: "We see an opportunity for dealers to grow for years, potentially decades.", style: 'highlight', emphasis: ["years,", "decades."], anchors: {"potentially": 25.07}},
-  {start: 26.47, end: 29.92, text: "You already manage fleets, dispatch engineers and sell uptime.", style: 'highlight', emphasis: ["fleets,", "engineers", "uptime."]},
-  {start: 30.37, end: 33.26, text: "With the right training, you can bring those skills to robotics.", style: 'highlight', emphasis: ["robotics."]},
-  {start: 33.88, end: 37.96, text: "Bundle the robot, monitoring and maintenance into one monthly contract.", style: 'highlight', emphasis: ["one monthly contract."], anchors: {"monitoring": 35.02}},
-  {start: 38.44, end: 40.29, text: "Your customer gets a predictable cost.", style: 'punch'},
-  {start: 40.71, end: 43.27, text: "You build recurring revenue in accounts you already serve.", style: 'highlight', emphasis: ["recurring revenue"]},
-  {start: 44.27, end: 49.55, text: "Comment \"Robot\" and we'll send you a free assessment to see how ready your dealership is for managed robotics.", style: 'highlight', emphasis: ["\"robot\"", "free assessment"]},
+  {start: 0.14, end: 2.4, text: "When a customer's printer stops, they call you.", style: 'highlight', emphasis: ["printer", "call you."]},
+  {start: 2.73, end: 5.14, text: "When their cleaning robot stops, who gets that call?", style: 'signal'},
+  {start: 5.48, end: 9.65, text: "SalesProfessor.ai is now the European ambassador for Crickets Continuum.", style: 'highlight', emphasis: ["european ambassador"]},
+  {start: 10.05, end: 13.05, text: "For Europe's print and MPS dealers, the timing matters.", style: 'highlight', emphasis: ["timing matters."]},
+  {start: 13.36, end: 16.71, text: "Office print is a mature market but volumes and revenues are declining.", style: 'highlight', emphasis: ["are declining."]},
+  {start: 17.15, end: 22.26, text: "Global shipments of professional service robots grew 24% in 2025 alone.", style: 'highlight', emphasis: ["24%"], anchors: {"grew": 20.08}},
+  {start: 22.78, end: 27.14, text: "We see an opportunity for MPS dealers to grow for years, potentially decades.", style: 'highlight', emphasis: ["years,", "decades."], anchors: {"potentially": 25.55}},
+  {start: 27.59, end: 30.98, text: "You already manage fleets, dispatch engineers and sell uptime.", style: 'highlight', emphasis: ["fleets,", "engineers", "uptime."]},
+  {start: 31.43, end: 34.09, text: "With the right training, you can bring those skills to robotics.", style: 'highlight', emphasis: ["robotics."]},
+  {start: 34.54, end: 38.26, text: "Bundle the robot, monitoring and maintenance into one monthly contract.", style: 'highlight', emphasis: ["one monthly contract."], anchors: {"monitoring": 35.6}},
+  {start: 38.72, end: 40.54, text: "Your customer gets a predictable cost.", style: 'punch'},
+  {start: 40.8, end: 43.61, text: "You build recurring revenue in accounts you already serve.", style: 'highlight', emphasis: ["recurring revenue"]},
+  {start: 44.58, end: 50.13, text: "Comment \"Robot\" and we'll send you a free assessment to see how ready your dealership is for managed robotics.", style: 'highlight', emphasis: ["\"robot\"", "free assessment"]},
 ];
 
 export type Word = {

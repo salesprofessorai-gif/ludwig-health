@@ -9,9 +9,9 @@ import {sentenceStart, wordStart} from './script';
 const f = (s: number) => Math.round(s * FPS);
 const rel = (sceneStart: number, at: number) => Math.round((at - sceneStart) * FPS);
 
-export const SPEAKER_END = 49.84;
+export const SPEAKER_END = 50.5;
 export const TOTAL_SECONDS = SPEAKER_END + 2.5;
-const HEAD_TOP = 684;
+const HEAD_TOP = 681;
 
 const punch = (a: number, b: number, s: number): ZoomKeys => [
   [a - 0.15, 1],
@@ -21,23 +21,23 @@ const punch = (a: number, b: number, s: number): ZoomKeys => [
 ];
 const ZOOM: ZoomKeys = [
   [0, 1],
-  ...punch(3.35, 5.2, 1.12),
-  ...punch(12.2, 13.5, 1.08),
-  ...punch(18.99, 20.5, 1.08),
-  ...punch(25.07, 26.15, 1.08),
-  ...punch(36.2, 37.95, 1.08),
+  ...punch(3.6, 5.15, 1.12),
+  ...punch(11.6, 13.05, 1.08),
+  ...punch(20.08, 21.4, 1.08),
+  ...punch(25.55, 27.14, 1.08),
+  ...punch(36.6, 38.26, 1.08),
 ];
 
 const SCN = {
   call: [0, 5.35],
-  ambassador: [5.4, 9.95],
-  timing: [10.0, 13.7],
-  market: [13.75, 21.8],
-  years: [21.85, 26.35],
-  skills: [26.4, 33.6],
-  bundle: [33.65, 38.3],
-  cost: [38.35, 43.95],
-  end: [44.0, TOTAL_SECONDS],
+  ambassador: [5.4, 9.85],
+  timing: [9.9, 13.2],
+  market: [13.25, 22.5],
+  years: [22.55, 27.4],
+  skills: [27.45, 34.3],
+  bundle: [34.35, 38.5],
+  cost: [38.55, 44.3],
+  end: [44.35, TOTAL_SECONDS],
 } as const;
 
 const Win: React.FC<{w: readonly [number, number]; children: React.ReactNode}> = ({w, children}) => (
