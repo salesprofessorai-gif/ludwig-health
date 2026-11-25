@@ -95,7 +95,7 @@ export const CHUNKS: Chunk[] = (() => {
   const out: Chunk[] = [];
   SENTENCES.forEach((s, si) => {
     const ws = WORDS.filter((w) => w.sentence === si);
-    const max = s.style === 'punch' || s.style === 'signal' ? 4 : 3;
+    const max = s.style === 'punch' ? 4 : 3; // signal (big + gold bar) max 3 words so it never runs off screen
     let cur: Word[] = [];
     ws.forEach((w, i) => {
       cur.push(w);

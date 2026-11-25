@@ -67,15 +67,16 @@ const PunchChunk: React.FC<{chunk: Chunk; t: number; fps: number}> = ({chunk, t,
 const SignalChunk: React.FC<{chunk: Chunk; t: number; fps: number}> = ({chunk, t, fps}) => {
   const bar = interpolate((t - chunk.start) * fps, [0, 10], [0, 1], {extrapolateRight: 'clamp'});
   return (
-    <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-      <div style={{display: 'flex', gap: 18}}>
+    <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', maxWidth: 940}}>
+      <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0 18px'}}>
         {chunk.words.map((w, i) => (
           <span
             key={i}
             style={{
               fontFamily: FONT,
               fontWeight: 800,
-              fontSize: 92,
+              fontSize: 86,
+              lineHeight: 1.08,
               letterSpacing: -2,
               color: C.offwhite,
               opacity: t >= w.start ? 1 : 0.25,
