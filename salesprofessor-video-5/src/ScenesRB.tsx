@@ -90,46 +90,35 @@ export const WhoGetsTheCall: React.FC<{robotAt: number; questionAt: number}> = (
 // ---------- 3. Ambassador announcement (full screen) ----------
 export const Ambassador: React.FC = () => {
   const {frame, fps, opacity} = useEnterExit(6);
-  const s = (d: number) => spring({frame: frame - d, fps, config: {damping: 12}});
-  const burst = interpolate(frame, [10, 40], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
-  const spin = frame * 0.6;
+  const s = (d: number, damping = 12) => spring({frame: frame - d, fps, config: {damping}});
+  const seal = s(8, 11);
+  const glow = 0.25 + 0.15 * Math.sin(frame / 7);
+  // mascot crawls in from the right, with a small hop on landing
+  const crawl = interpolate(frame, [26, 52], [1, 0], {...clamp, easing: Easing.out(Easing.cubic)});
+  const hop = frame > 26 && frame < 56 ? Math.abs(Math.sin(((frame - 26) / 30) * Math.PI * 3)) * 18 * crawl : 0;
   return (
-    <AbsoluteFill style={{opacity, background: `radial-gradient(ellipse at 50% 38%, #13234a 0%, ${C.navy} 50%, ${C.ink} 100%)`, alignItems: 'center', paddingTop: 220}}>
-      {/* expanding ring of 12 stars */}
-      <svg width="1080" height="900" style={{position: 'absolute', top: 120, left: 0}}>
-        {Array.from({length: 12}).map((_, i) => {
-          const a = (i / 12) * Math.PI * 2 + (spin * Math.PI) / 180;
-          const r = 170 + burst * 300;
-          return <circle key={i} cx={540 + Math.cos(a) * r} cy={420 + Math.sin(a) * r} r={10} fill={C.mist} opacity={0.25 + 0.55 * burst} />;
-        })}
-      </svg>
+    <AbsoluteFill style={{opacity, background: `radial-gradient(ellipse at 50% 42%, #13234a 0%, ${C.navy} 50%, ${C.ink} 100%)`, alignItems: 'center', paddingTop: 170}}>
       <div style={{opacity: s(0), transform: `scale(${0.6 + 0.4 * s(0)})`}}>
-        <Logo size={200} />
+        <Logo size={190} />
       </div>
-      <div style={{marginTop: 30, opacity: s(8), transform: `translateY(${(1 - s(8)) * 40}px)`}}>
-        <div style={{display: 'inline-block', background: C.gold, color: C.ink, fontFamily: FONT, fontWeight: 800, fontSize: 40, letterSpacing: 6, padding: '14px 30px', borderRadius: RADIUS}}>
-          EUROPEAN AMBASSADOR
-        </div>
-      </div>
-      <div style={{marginTop: 22, fontFamily: FONT, fontWeight: 600, fontSize: 38, color: C.mist, opacity: s(14)}}>for</div>
-      {/* Partner logo (supplied by Edwin), shown unaltered; the rounded mask hides a few stray corner pixels */}
+      {/* Partner seals and mascot supplied by Edwin; only the area outside the seal ring is masked */}
       <div
         style={{
-          marginTop: 22,
-          width: 330,
-          height: 330,
-          borderRadius: 28,
-          overflow: 'hidden',
-          boxShadow: `0 0 0 3px rgba(232,236,245,0.25), 0 24px 60px rgba(6,13,26,0.6)`,
-          opacity: s(18),
-          transform: `scale(${0.5 + 0.5 * s(18)}) rotate(${(1 - s(18)) * -8}deg)`,
+          marginTop: 34,
+          width: 620,
+          height: 620,
+          borderRadius: '50%',
+          boxShadow: `0 0 0 ${10 + 8 * glow}px rgba(232,236,245,${glow}), 0 30px 80px rgba(6,13,26,0.7)`,
+          opacity: Math.min(1, seal * 1.4),
+          transform: `scale(${0.3 + 0.7 * seal}) rotate(${(1 - seal) * -160}deg)`,
         }}
       >
-        <Img src={staticFile('crickets-logo.jpg')} style={{width: 346, height: 346, margin: -8}} />
+        <Img src={staticFile('crickets-ambassador-seal.png')} style={{width: 620, height: 620}} />
       </div>
-      <div style={{marginTop: 26, fontFamily: FONT, fontWeight: 800, fontSize: 84, letterSpacing: -2, color: C.offwhite, opacity: s(26), transform: `translateY(${(1 - s(26)) * 24}px)`}}>
-        Crickets Continuum
-      </div>
+      <Img
+        src={staticFile('crickets-mascot.png')}
+        style={{position: 'absolute', top: 905, left: 620, width: 380, transform: `translateX(${crawl * 520}px) translateY(${-hop}px)`, filter: 'drop-shadow(0 18px 24px rgba(6,13,26,0.7))'}}
+      />
     </AbsoluteFill>
   );
 };
@@ -372,9 +361,8 @@ export const EndCardRobot: React.FC = () => {
     <AbsoluteFill style={{opacity: fadeIn, background: `linear-gradient(180deg, ${C.navy} 0%, ${C.ink} 100%)`, padding: '0 90px 380px', justifyContent: 'center'}}>
       <div style={{display: 'flex', alignItems: 'center', gap: 30, ...up(0)}}>
         <Logo size={220} />
-        <div style={{width: 150, height: 150, borderRadius: '50%', background: C.blue, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-          <RobotIcon size={104} spin={frame * 8} />
-        </div>
+        <div style={{fontFamily: FONT, fontWeight: 800, fontSize: 64, color: C.mist}}>×</div>
+        <Img src={staticFile('crickets-seal.png')} style={{width: 220, height: 220}} />
       </div>
       <div style={{...up(6), marginTop: 46, fontFamily: FONT, fontWeight: 800, fontSize: 96, lineHeight: 1.04, letterSpacing: -3, color: C.offwhite}}>
         How ready is your
@@ -384,7 +372,7 @@ export const EndCardRobot: React.FC = () => {
       <div style={{...up(14), marginTop: 26, fontFamily: FONT, fontWeight: 600, fontSize: 40, color: C.mist}}>Free managed robotics readiness assessment</div>
       <div style={{...up(22), marginTop: 44}}>
         <div style={{display: 'inline-block', background: C.gold, color: C.ink, fontFamily: FONT, fontWeight: 800, fontSize: 54, padding: '24px 46px', borderRadius: RADIUS, transform: `scale(${pulse})`}}>Comment ROBOT</div>
-        <div style={{marginTop: 30, fontFamily: FONT, fontWeight: 700, fontSize: 30, color: C.offwhite}}>European ambassador for Crickets Continuum</div>
+        <div style={{marginTop: 30, fontFamily: FONT, fontWeight: 700, fontSize: 30, color: C.offwhite}}>European ambassador for The Crickets Continuum</div>
         <div style={{marginTop: 10, fontFamily: FONT, fontWeight: 500, fontSize: 28, color: C.mist, opacity: 0.75}}>Professor Max is an AI avatar.</div>
       </div>
     </AbsoluteFill>

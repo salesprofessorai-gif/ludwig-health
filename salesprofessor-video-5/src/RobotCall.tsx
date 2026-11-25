@@ -83,7 +83,10 @@ export const RobotCall: React.FC = () => {
         <CostRevenue revenueAt={rel(SCN.cost[0], sentenceStart(11))} />
       </Win>
 
-      <Sequence durationInFrames={f(SCN.end[0])}>
+      <Sequence durationInFrames={f(SCN.ambassador[0])}>
+        <CornerLogo />
+      </Sequence>
+      <Sequence from={f(SCN.ambassador[1])} durationInFrames={f(SCN.end[0]) - f(SCN.ambassador[1])}>
         <CornerLogo />
       </Sequence>
       <Win w={SCN.end}>
