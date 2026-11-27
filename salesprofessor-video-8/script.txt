@@ -1,0 +1,9 @@
+When an AI agent gets something wrong in front of a customer, who pays?
+From 9 December 2026, new European product liability rules cover software, including AI, placed on the market from that date. If you sell or run AI agents for customers, that date matters to you.
+Picture the chain. A model provider. A builder. An MSP. A business. And at the end, the customer who gets the wrong answer.
+The claim does not start at the top. It lands at the bottom. Each step up only works if a contract term holds the line: a warranty, an indemnity, a liability cap that matches the one below it. Where that term is missing, the claim stops with you.
+And some rules do not care what you signed. Liability to an injured person cannot be contracted away.
+And if you substantially modify an agent after go-live, you can be treated as its manufacturer.
+So before you sell an agent, ask five questions. Do you promise more than your supplier gives you? Do your terms cover AI output? Who changes the agent, and is it logged? Who decides when it is wrong? And does your insurance cover it?
+This is not legal advice. Talk to a lawyer before you change your contracts.
+Who carries the risk in your chain today? Comment AI below for your free checklist.

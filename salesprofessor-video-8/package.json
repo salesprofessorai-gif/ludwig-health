@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "studio": "remotion studio",
-    "render": "remotion render ClaudeUKCopilot out/claude-uk-copilot.mp4"
+    "render": "remotion render AgentLiability out/agent-liability.mp4"
   },
   "dependencies": {
     "@fontsource/dm-sans": "^5.1.0",
