@@ -14,13 +14,15 @@ export type Sentence = {
 };
 
 export const SENTENCES: Sentence[] = [
-  {start: 0.09, end: 7.92, text: "In the USA, robots already refill paper, collect print jobs from the production printer and set them out ready for shipment.", style: 'highlight', emphasis: ["refill", "paper,", "collect", "ready for shipment."], anchors: {"collect": 2.65, "ready": 6.6}},
-  {start: 8.08, end: 14.96, text: "Konica Minolta has launched 15 intelligent features for its AccurioPress presses, and is working with Horizon on robotic transport from press to finishing.", style: 'highlight', emphasis: ["15", "intelligent", "robotic", "transport"], anchors: {"15": 9.62, "working": 11.45, "from": 13.31}},
-  {start: 15.47, end: 20.84, text: "In my view, if AI and robotics reduce the workload caused by staff shortages, that is a good initiative.", style: 'highlight', emphasis: ["staff", "shortages,", "good", "initiative."], anchors: {"if": 16.2, "that": 19.87}},
-  {start: 21.29, end: 25.66, text: "As Olaf Lorenz of Konica Minolta put it: customers do not buy AI.", style: 'hidden', anchors: {"customers": 23.99}},
-  {start: 25.95, end: 28.65, text: "They buy uptime, consistency and productivity.", style: 'highlight', emphasis: ["uptime,", "consistency", "productivity."], anchors: {"consistency": 27.01, "productivity": 28.0}},
-  {start: 29.12, end: 34.04, text: "AI and robotics together add value in automating processes, digital and physical.", style: 'highlight', emphasis: ["digital", "physical."], anchors: {"digital": 33.06, "physical": 33.8}},
-  {start: 34.38, end: 36.7, text: "Comment ROBOT and I will send you the link.", style: 'highlight', emphasis: ["robot"]},
+  {start: 0.92, end: 4.37, text: "When AI writes the software, who manages the quality?", style: 'highlight', emphasis: ["who manages the quality?"], anchors: {"who": 3.08}},
+  {start: 4.91, end: 14.5, text: "On 23 November 2026, Anthropic launched Claude Ship: agents that review, fix and where policy allows, approve pull requests on GitHub.", style: 'highlight', emphasis: ["claude ship:", "review,", "fix", "approve"], anchors: {"anthropic": 7.33, "agents": 9.19, "fix": 10.49, "where": 10.88, "approve": 12.57}},
+  {start: 14.96, end: 20.97, text: "GitHub says that as of September, developers started more than 40% of pull requests on GitHub with an agent.", style: 'highlight', emphasis: ["40%", "with an agent."], anchors: {"developers": 16.96}},
+  {start: 21.46, end: 24.14, text: "Claude Ship does not make the quality question go away.", style: 'signal'},
+  {start: 24.66, end: 28.81, text: "Anthropic says it may miss bugs, security vulnerabilities or other issues.", style: 'highlight', emphasis: ["miss bugs,", "security vulnerabilities"], anchors: {"it": 25.61, "security": 26.8}},
+  {start: 29.21, end: 32.83, text: "Somebody still decides who signs off and who answers when it goes wrong.", style: 'highlight', emphasis: ["signs off", "answers"], anchors: {"and": 31.26, "when": 32.3}},
+  {start: 33.49, end: 40.17, text: "The next MSP opportunity may not be writing software, but managing the reliability of software written by AI.", style: 'highlight', emphasis: ["managing the reliability"], anchors: {"may": 35.33, "but": 37.05}},
+  {start: 40.7, end: 42.12, text: "Who manages that quality today?", style: 'highlight', emphasis: ["quality"]},
+  {start: 42.62, end: 43.18, text: "Comment below.", style: 'punch'},
 ];
 
 export type Word = {

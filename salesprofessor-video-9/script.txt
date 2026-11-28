@@ -1,0 +1,5 @@
+When AI writes the software, who manages the quality?
+On 23 November 2026, Anthropic launched Claude Ship: agents that review, fix and where policy allows, approve pull requests on GitHub. GitHub says that as of September, developers started more than 40% of pull requests on GitHub with an agent.
+Claude Ship does not make the quality question go away. Anthropic says it may miss bugs, security vulnerabilities or other issues. Somebody still decides who signs off and who answers when it goes wrong.
+The next MSP opportunity may not be writing software, but managing the reliability of software written by AI.
+Who manages that quality today? Comment below.
