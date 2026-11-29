@@ -1,0 +1,5 @@
+In October, robot makers went looking for distributors. In November, the question changed: who keeps the robots running once they are sold?
+McKinsey now expects physical AI to create more than one trillion dollars in economic value by 2035, with deployment and field operations potentially worth more than hardware or software alone.
+At the same time, Volvo Cars started training Hexagon humanoids in Ghent, Pudu opened a European service hub in Neuss, and China prohibited SoftBank's acquisition of ABB's robotics business in China.
+A robot doing a back-flip looks great. Waiting three months for a spare part breaks your SLA.
+Which part of post-sale service will you keep? Comment below.

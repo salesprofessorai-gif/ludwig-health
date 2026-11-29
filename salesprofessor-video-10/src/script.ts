@@ -14,13 +14,14 @@ export type Sentence = {
 };
 
 export const SENTENCES: Sentence[] = [
-  {start: 0.09, end: 7.92, text: "In the USA, robots already refill paper, collect print jobs from the production printer and set them out ready for shipment.", style: 'highlight', emphasis: ["refill", "paper,", "collect", "ready for shipment."], anchors: {"collect": 2.65, "ready": 6.6}},
-  {start: 8.08, end: 14.96, text: "Konica Minolta has launched 15 intelligent features for its AccurioPress presses, and is working with Horizon on robotic transport from press to finishing.", style: 'highlight', emphasis: ["15", "intelligent", "robotic", "transport"], anchors: {"15": 9.62, "working": 11.45, "from": 13.31}},
-  {start: 15.47, end: 20.84, text: "In my view, if AI and robotics reduce the workload caused by staff shortages, that is a good initiative.", style: 'highlight', emphasis: ["staff", "shortages,", "good", "initiative."], anchors: {"if": 16.2, "that": 19.87}},
-  {start: 21.29, end: 25.66, text: "As Olaf Lorenz of Konica Minolta put it: customers do not buy AI.", style: 'hidden', anchors: {"customers": 23.99}},
-  {start: 25.95, end: 28.65, text: "They buy uptime, consistency and productivity.", style: 'highlight', emphasis: ["uptime,", "consistency", "productivity."], anchors: {"consistency": 27.01, "productivity": 28.0}},
-  {start: 29.12, end: 34.04, text: "AI and robotics together add value in automating processes, digital and physical.", style: 'highlight', emphasis: ["digital", "physical."], anchors: {"digital": 33.06, "physical": 33.8}},
-  {start: 34.38, end: 36.7, text: "Comment ROBOT and I will send you the link.", style: 'highlight', emphasis: ["robot"]},
+  {start: 0.9, end: 4.03, text: "In October, robot makers went looking for distributors.", style: 'highlight', emphasis: ["distributors."], anchors: {"robot": 1.83}},
+  {start: 4.46, end: 9.3, text: "In November, the question changed: who keeps the robots running once they are sold?", style: 'highlight', emphasis: ["who keeps the robots running"], anchors: {"question": 5.55, "who": 6.83, "once": 8.41}},
+  {start: 9.79, end: 21.15, text: "McKinsey now expects physical AI to create more than one trillion dollars in economic value by 2035, with deployment and field operations potentially worth more than hardware or software alone.", style: 'highlight', emphasis: ["one trillion dollars", "deployment", "field operations"], anchors: {"physical": 11.06, "by": 15.26, "with": 16.07, "deployment": 16.74, "hardware": 19.6}},
+  {start: 21.75, end: 33.21, text: "At the same time, Volvo Cars started training Hexagon humanoids in Ghent, Pudu opened a European service hub in Neuss, and China prohibited SoftBank's acquisition of ABB's robotics business in China.", style: 'highlight', emphasis: ["volvo", "hexagon", "pudu", "softbank's", "abb's"], anchors: {"volvo": 22.85, "pudu": 26.22, "and": 28.77, "softbank's": 30.05}},
+  {start: 33.65, end: 35.5, text: "A robot doing a back-flip looks great.", style: 'punch'},
+  {start: 35.9, end: 38.63, text: "Waiting three months for a spare part breaks your SLA.", style: 'signal', anchors: {"breaks": 37.65}},
+  {start: 39.03, end: 41.02, text: "Which part of post-sale service will you keep?", style: 'highlight', emphasis: ["post-sale service"]},
+  {start: 41.51, end: 42.12, text: "Comment below.", style: 'punch'},
 ];
 
 export type Word = {

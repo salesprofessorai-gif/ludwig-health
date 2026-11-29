@@ -1,12 +1,12 @@
 import React from 'react';
 import {Composition} from 'remotion';
 import {FPS} from './brand';
-import {ClaudeUKCopilot, TOTAL_SECONDS} from './ClaudeUKCopilot';
+import {PostSale, TOTAL_SECONDS} from './PostSale';
 
 export const RemotionRoot: React.FC = () => (
   <Composition
-    id="ClaudeUKCopilot"
-    component={ClaudeUKCopilot}
+    id="PostSale"
+    component={PostSale}
     durationInFrames={Math.round(TOTAL_SECONDS * FPS)}
     fps={FPS}
     width={1080}
