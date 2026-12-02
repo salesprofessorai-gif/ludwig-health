@@ -145,7 +145,7 @@ def main():
     flagged = 0
     for (s, e), t, r in zip(spans, sents, rates):
         warn = ''
-        if r > med * 1.3 or r < med * 0.7:
+        if len(t.split()) > 3 and (r > med * 1.3 or r < med * 0.7):  # very short lines are too noisy to judge
             warn = f'   <-- CHECK: {r:.1f} syl/s vs median {med:.1f}; boundary probably off by a segment'
             flagged += 1
         print(f'{s:6.2f} {e:6.2f}  {t}{warn}')
